@@ -40,7 +40,11 @@ end
 
 % formulating the cplex model
 % Use arrays to populate the model
-cplex = Cplex(model.description);
+if isfield(model,'id')
+    cplex = Cplex(model.id);
+else
+    cplex = Cplex(model.description);
+end
 
 if (model.objtype == -1)
     cplex.Model.sense = 'maximize';

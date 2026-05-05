@@ -20,7 +20,7 @@ blockedReactions =[];
 cnt = 1;
 for i=1:length(minMax)
     if (minMax(i,2) < tol && minMax(i,2) > -tol && minMax(i,1) < tol && minMax(i,1) > -tol)
-        blockedReactions(cnt) = model.rxns(i);
+        blockedReactions{cnt} = model.rxns{i};
         cnt = cnt + 1;
     end
 end

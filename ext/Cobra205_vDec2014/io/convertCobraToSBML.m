@@ -69,8 +69,8 @@ tmp_unit_definition = UnitDefinition_create(sbmlModel.SBML_level, sbmlModel.SBML
 
 %% Compartments
 if ~exist('compSymbolList','var') || isempty(compSymbolList)
-    compSymbolList = {'c','m','v','x','e','t','g','r','n','p','l'};
-    compNameList = {'Cytoplasm','Mitochondrion','Vacuole','Peroxisome','Extracellular','Pool','Golgi','Endoplasmic_reticulum','Nucleus','Periplasm','Lysosome'};
+    compSymbolList = {'c','m','v','x','e','t','g','r','n','p','l','i'};
+    compNameList = {'Cytoplasm','Mitochondrion','Vacuole','Peroxisome','Extracellular','Pool','Golgi','Endoplasmic_reticulum','Nucleus','Periplasm','Lysosome','inner Mitochondria'};
 end
 
 %Create and add the unit definition to the sbml model struct.
@@ -99,7 +99,7 @@ sbmlModel = Model_addUnitDefinition(sbmlModel, tmp_unit_definition);
 %List to hold the compartment ids.
 the_compartments = {};
 %separate metabolite and compartment
-[tokens tmp_met_struct] = regexp(model.mets,'(?<met>.+)\[(?<comp>.+)\]|(?<met>.+)\((?<comp>.+)\)','tokens','names');
+[tokens, tmp_met_struct] = regexp(model.mets, '^(?<met>.+)_(?<comp>[a-zA-Z0-9]+)$', 'tokens', 'names');
 for (i=1:size(model.mets, 1))
     tmp_notes='';
     tmp_met = tmp_met_struct{i}.met;

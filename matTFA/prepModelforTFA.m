@@ -47,7 +47,7 @@ if ~exist('writeToFileFlag','var') || isempty(writeToFileFlag)
 end
 
 if writeToFileFlag
-    OUTPUT = fopen([model.description '_TFBA_report.txt'],'w');
+    OUTPUT = fopen([model.id '_TFBA_report.txt'],'w');
 end
 
 if isfield(model,'thermo_units')
@@ -184,7 +184,7 @@ for i=1:num_mets
            modeloutput.metDeltaGFstd(i,1) = 1E+07;
            modeloutput.metDeltaGFerr(i,1) = 1E+07;
            modeloutput.metDeltaGFtr(i,1) = 1E+07;
-           if isfield(model,'metCharge') && ~isempty(model.metCharge(i)) && ~isnan(model.metCharge(i))
+           if isfield(model,'metCharge') && ~isempty(model.metCharge(i))
                modeloutput.metCharge(i,1) = model.metCharge(i);
            else
                modeloutput.metCharge(i,1) = 0;

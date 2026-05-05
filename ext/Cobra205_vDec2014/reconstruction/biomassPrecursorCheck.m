@@ -18,7 +18,7 @@ function [missingMets,presentMets] = biomassPrecursorCheck(model)
 % Pep Charusanti & Richard Que (July 2010)
 %--------------------------------------------------------------------------
 
-
+missingMets={};
 % FIND COLUMN IN S-MATRIX THAT CORRESPONDS TO BIOMASS EQUATION
 colS_biomass = find(model.c);
 
@@ -46,7 +46,6 @@ for i=1:length(biomassMetabs)
         m = m+1;
     end
 end
-
 
 missingMets = columnVector(missingMets); 
 presentMets = columnVector(presentMets);
